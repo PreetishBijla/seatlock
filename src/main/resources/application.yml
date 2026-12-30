@@ -36,3 +36,8 @@ management:
   endpoint:
     health:
       show-details: always
+
+seatlock:
+  hold-ttl: ${HOLD_TTL:PT5M}
+  sweeper:
+    delay: PT5S
