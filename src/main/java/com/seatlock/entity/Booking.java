@@ -16,6 +16,7 @@ public class Booking {
     private BookingStatus status;
     private String idempotencyKey;
     private Instant expiresAt;
+    private String paymentIdempotencyKey;
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -41,6 +42,8 @@ public class Booking {
     public void setIdempotencyKey(String idempotencyKey) { this.idempotencyKey = idempotencyKey; }
     public Instant getExpiresAt() { return expiresAt; }
     public void setExpiresAt(Instant expiresAt) { this.expiresAt = expiresAt; }
+    public String getPaymentIdempotencyKey() { return paymentIdempotencyKey; }
+    public void setPaymentIdempotencyKey(String paymentIdempotencyKey) { this.paymentIdempotencyKey = paymentIdempotencyKey; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 
