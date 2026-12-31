@@ -35,16 +35,18 @@ public class BookingService {
                     locks.release(request.getSeatId(), requestId);
                 }
             }
-            // Read the holder before the database: it commits first and unlocks second.
             String holder = locks.holder(request.getSeatId());
-            Optional<HoldResult> replay = transaction.findReplay(request, key);
-            if (replay.isPresent()) {
-                return replay.get();
+            if (holder != null) {
+                // Another request holds the seat: reject without touching Postgres.
+                if (!sameKey(holder, key)) {
+                    break;
+                }
+                // A duplicate of this request is in flight: return its result once committed.
+                Optional<HoldResult> replay = transaction.findReplay(request, key);
+                if (replay.isPresent()) {
+                    return replay.get();
+                }
             }
-            if (holder != null && !sameKey(holder, key)) {
-                break;
-            }
-            // A duplicate of this request is in flight: wait for its result.
             pause();
         }
         throw new ConflictException("Seat is not available");
