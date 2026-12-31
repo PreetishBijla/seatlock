@@ -25,11 +25,6 @@ public class BookingService {
     }
 
     public HoldResult hold(HoldRequest request, String key) {
-        Optional<HoldResult> existing = transaction.findReplay(request, key);
-        if (existing.isPresent()) {
-            return existing.get();
-        }
-
         String requestId = key + "|" + UUID.randomUUID();
         long deadline = System.nanoTime() + DUPLICATE_WAIT_NANOS;
         while (System.nanoTime() < deadline) {

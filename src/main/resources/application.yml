@@ -27,6 +27,8 @@ spring:
 
 server:
   port: 28080
+  tomcat:
+    accept-count: 5000
 
 management:
   endpoints:
@@ -41,3 +43,7 @@ seatlock:
   hold-ttl: ${HOLD_TTL:PT5M}
   sweeper:
     delay: PT5S
+  rate-limit:
+    window: PT10S
+    ip-limit: ${RATE_LIMIT_IP:20}
+    user-limit: ${RATE_LIMIT_USER:5}
